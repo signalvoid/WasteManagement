@@ -1,0 +1,94 @@
+[gd_scene load_steps=4 format=3 uid="uid://br3rkun3ut2lw"]
+
+[ext_resource type="PackedScene" uid="uid://dbymc4wknecwh" path="res://Scenes/MenuWorld.tscn" id="1_li0u5"]
+[ext_resource type="Theme" uid="uid://bw51fqc32snxb" path="res://MainTheme.tres" id="2_adpq1"]
+
+[sub_resource type="Environment" id="Environment_pbr5i"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 1.0
+glow_strength = 0.95
+glow_blend_mode = 0
+glow_hdr_threshold = 0.5
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(1024, 768)
+render_target_update_mode = 4
+
+[node name="Node3D" parent="SubViewportContainer/SubViewport" instance=ExtResource("1_li0u5")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_pbr5i")
+
+[node name="Label" type="Label" parent="."]
+modulate = Color(1.2742168, 1.2742168, 0, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -409.0
+offset_top = -83.5
+offset_right = 409.0
+offset_bottom = 83.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+theme = ExtResource("2_adpq1")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.462)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 8
+theme_override_constants/shadow_outline_size = 16
+theme_override_font_sizes/font_size = 92
+text = "WASTE 
+MANAGEMENT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="."]
+modulate = Color(1.2363764, 1.2363764, 1.2363764, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -420.0
+offset_top = 36.0
+offset_right = 412.0
+offset_bottom = 203.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+theme = ExtResource("2_adpq1")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.462)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 8
+theme_override_constants/shadow_outline_size = 16
+theme_override_font_sizes/font_size = 72
+text = "VERSION 0.2.0"
+horizontal_alignment = 1
+vertical_alignment = 1

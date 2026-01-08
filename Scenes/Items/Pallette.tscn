@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://b0c2jyn3a78gm"]
+
+[ext_resource type="Script" uid="uid://chwxrth7rij1r" path="res://Scripts/TrashItem.gd" id="1_0wofm"]
+[ext_resource type="PackedScene" uid="uid://b6uihlrfqyeu4" path="res://Models/PSX_UrbanTrash/PSX_UrbanTrash/GLB/Wooden_Pallet.glb" id="2_s45nj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ari7v"]
+size = Vector3(1, 0.20031738, 1.2421875)
+
+[node name="trashItem" type="RigidBody3D"]
+collision_layer = 3
+script = ExtResource("1_0wofm")
+metadata/_custom_type_script = "uid://chwxrth7rij1r"
+
+[node name="Wooden_Pallet2" parent="." instance=ExtResource("2_s45nj")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07965088, 0)
+shape = SubResource("BoxShape3D_ari7v")

@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://ct4pvbynvi2p0"]
+
+[ext_resource type="Script" uid="uid://chwxrth7rij1r" path="res://Scripts/TrashItem.gd" id="1_3epns"]
+[ext_resource type="PackedScene" uid="uid://dy5rbtdh37aja" path="res://Models/PSX_UrbanTrash/PSX_UrbanTrash/GLB/WineBottle_02.glb" id="2_6ermq"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_og3q5"]
+radius = 0.03955078
+height = 0.3071289
+
+[node name="trashItem" type="RigidBody3D"]
+collision_layer = 3
+script = ExtResource("1_3epns")
+interact_text = "A Full Bottle Of Wine"
+metadata/_custom_type_script = "uid://chwxrth7rij1r"
+
+[node name="WineBottle_02" parent="." instance=ExtResource("2_6ermq")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.2866904, 0)
+shape = SubResource("CapsuleShape3D_og3q5")

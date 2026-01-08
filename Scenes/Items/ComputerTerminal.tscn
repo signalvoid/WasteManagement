@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://2euug3i6imkq"]
+
+[ext_resource type="Script" uid="uid://chwxrth7rij1r" path="res://Scripts/TrashItem.gd" id="1_shqd3"]
+[ext_resource type="PackedScene" uid="uid://bx68sfwgw2kn3" path="res://Models/PSX Tech v1.2.3/PSX Tech/Models/GLB/computer_terminal_etx_1.glb" id="2_bk4qs"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8dh80"]
+size = Vector3(1, 0.72125244, 0.49267578)
+
+[node name="trashItem" type="RigidBody3D"]
+collision_layer = 3
+script = ExtResource("1_shqd3")
+type = 1
+interact_text = "A Computer Thing"
+metadata/_custom_type_script = "uid://chwxrth7rij1r"
+
+[node name="computer_terminal_etx_12" parent="." instance=ExtResource("2_bk4qs")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34066772, 0.014892578)
+shape = SubResource("BoxShape3D_8dh80")

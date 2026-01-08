@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://b60ok5vbq2kn2"]
+
+[ext_resource type="Script" uid="uid://chwxrth7rij1r" path="res://Scripts/TrashItem.gd" id="1_ak2l6"]
+[ext_resource type="PackedScene" uid="uid://s0hf5u8clmf" path="res://Models/PSX_UrbanTrash/PSX_UrbanTrash/GLB/FrenchFryBox.glb" id="2_ikanp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ak2l6"]
+size = Vector3(0.10058594, 0.22167969, 0.1394043)
+
+[node name="trashItem" type="RigidBody3D"]
+collision_layer = 3
+script = ExtResource("1_ak2l6")
+interact_text = "An Empty Fry Box"
+metadata/_custom_type_script = "uid://chwxrth7rij1r"
+
+[node name="FrenchFryBox2" parent="." instance=ExtResource("2_ikanp")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.21764022, 0.0018310547)
+shape = SubResource("BoxShape3D_ak2l6")

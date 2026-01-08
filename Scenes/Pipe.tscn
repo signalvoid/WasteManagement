@@ -1,0 +1,34 @@
+[gd_scene load_steps=14 format=3 uid="uid://ckbmgse0he3qg"]
+
+[ext_resource type="PackedScene" uid="uid://c7l2qhav80ran" path="res://Models/pipe.glb" id="1_n21g0"]
+[ext_resource type="Script" uid="uid://ba40qclhwbgid" path="res://Scripts/Pipe.gd" id="2_6yjks"]
+[ext_resource type="PackedScene" uid="uid://sne0krubgav7" path="res://Scenes/Items/box.tscn" id="3_wxnld"]
+[ext_resource type="PackedScene" uid="uid://dkxvhve675wgj" path="res://Scenes/Items/box_2.tscn" id="4_1vpko"]
+[ext_resource type="PackedScene" uid="uid://2euug3i6imkq" path="res://Scenes/Items/ComputerTerminal.tscn" id="5_8w52q"]
+[ext_resource type="PackedScene" uid="uid://b738dmo3aqu77" path="res://Scenes/Items/trash_bag.tscn" id="5_yv37f"]
+[ext_resource type="PackedScene" uid="uid://b60ok5vbq2kn2" path="res://Scenes/Items/FrenchFryBox.tscn" id="6_fadbu"]
+[ext_resource type="PackedScene" uid="uid://diath5v11l5mr" path="res://Scenes/Items/FuseBox.tscn" id="7_1xhhc"]
+[ext_resource type="PackedScene" uid="uid://b0c2jyn3a78gm" path="res://Scenes/Items/Pallette.tscn" id="8_i4lah"]
+[ext_resource type="PackedScene" uid="uid://dyygeqwd14x6u" path="res://Scenes/Items/PizzaBox.tscn" id="9_c7ec0"]
+[ext_resource type="PackedScene" uid="uid://dkk2fbhqx708v" path="res://Scenes/Items/PauseMenu.tscn" id="10_2pyka"]
+[ext_resource type="PackedScene" uid="uid://ct4pvbynvi2p0" path="res://Scenes/Items/WineBottle.tscn" id="12_vireg"]
+
+[sub_resource type="FogMaterial" id="FogMaterial_hnit7"]
+density = 8.0
+albedo = Color(0, 0, 0, 1)
+edge_fade = 2.125368e-05
+
+[node name="pipe" node_paths=PackedStringArray("spawn_point") instance=ExtResource("1_n21g0")]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
+script = ExtResource("2_6yjks")
+spawn_point = NodePath("Marker3D")
+random_pool = Array[PackedScene]([ExtResource("3_wxnld"), ExtResource("4_1vpko"), ExtResource("5_8w52q"), ExtResource("6_fadbu"), ExtResource("7_1xhhc"), ExtResource("8_i4lah"), ExtResource("9_c7ec0"), ExtResource("10_2pyka"), ExtResource("5_yv37f"), ExtResource("12_vireg")])
+
+[node name="FogVolume" type="FogVolume" parent="." index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13813782, 4.156333, 0.022338862)
+size = Vector3(8.910126, 3, 8.453857)
+shape = 2
+material = SubResource("FogMaterial_hnit7")
+
+[node name="Marker3D" type="Marker3D" parent="." index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.884, 0)

@@ -1,0 +1,16 @@
+# Godot
+.import/
+export_presets.cfg
+*.import
+
+# Builds / generated
+*.exe
+*.pck
+*.zip
+*.html
+*.wasm
+*.js
+*.png
+
+# Other
+*.tmp

@@ -1,0 +1,14 @@
+Label
+VBoxContainer
+RichTextLabel
+ScrollContainer
+CollisionShape3D
+trashItem
+AnimationPlayer
+Button
+Sprite2D
+Popup
+AudioStreamPlayer
+MarginContainer
+ColorRect
+HBoxContainer

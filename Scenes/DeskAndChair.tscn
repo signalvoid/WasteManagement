@@ -1,0 +1,60 @@
+[gd_scene load_steps=11 format=3 uid="uid://b8pbpduj3qxb5"]
+
+[ext_resource type="PackedScene" uid="uid://pun2t5tpd4w7" path="res://Models/Desk.tscn" id="1_cb5k5"]
+[ext_resource type="PackedScene" uid="uid://bsf6mqfy56p6m" path="res://Scenes/Radio.tscn" id="2_11t1w"]
+[ext_resource type="PackedScene" uid="uid://22r30pf3dbdq" path="res://Models/OFFICE/OFFICE/chairs/office_chair_fancy.glb" id="3_4m80t"]
+[ext_resource type="PackedScene" uid="uid://2bqajqusgwva" path="res://Models/OFFICE/OFFICE/computers/computer_monitor.glb" id="4_sqkkb"]
+[ext_resource type="PackedScene" uid="uid://bmcafq2at2gg3" path="res://Models/OFFICE/OFFICE/computers/computer_keyboard.glb" id="5_td6hd"]
+[ext_resource type="PackedScene" uid="uid://bgf1rp7ylwr26" path="res://Models/OFFICE/OFFICE/computers/computer_tower.glb" id="6_m73t7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oydlf"]
+size = Vector3(1.7607422, 1.2999344, 3.7893066)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fk0rj"]
+size = Vector3(1.0869141, 1.7659769, 1.2731323)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sdk21"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_oydlf"]
+material = SubResource("StandardMaterial3D_sdk21")
+size = Vector2(0.485, 0.495)
+
+[node name="DeskAndChair" type="Node3D"]
+
+[node name="Table" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42875886, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Table"]
+shape = SubResource("BoxShape3D_oydlf")
+
+[node name="Tabel" parent="Table" instance=ExtResource("1_cb5k5")]
+
+[node name="Radio" parent="." instance=ExtResource("2_11t1w")]
+transform = Transform3D(0.4049022, 0, -0.91436, 0, 1, 0, 0.91436, 0, 0.4049022, -0.10404132, 1.0228869, -1.071539)
+interact_frame = 19
+
+[node name="Chair" type="StaticBody3D" parent="."]
+transform = Transform3D(0.20736533, 0, -0.97826356, 0, 1, 0, 0.97826356, 0, 0.20736533, -1.11, 0, 0.026)
+
+[node name="office_chair_fancy2" parent="Chair" instance=ExtResource("3_4m80t")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Chair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51837873, 0)
+shape = SubResource("BoxShape3D_fk0rj")
+disabled = true
+
+[node name="computer_monitor2" parent="." instance=ExtResource("4_sqkkb")]
+transform = Transform3D(0.044055253, 0, -0.9990291, 0, 1, 0, 0.9990291, 0, 0.044055253, 0, 1.0091058, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="computer_monitor2"]
+transform = Transform3D(1.0000002, -2.6077032e-08, -4.3711392e-08, -4.37114e-08, 1.9106857e-15, -1.0000001, 0, 1.0000001, 3.5527137e-15, 0, 0.3, 0.257)
+mesh = SubResource("PlaneMesh_oydlf")
+
+[node name="computer_keyboard2" parent="." instance=ExtResource("5_td6hd")]
+transform = Transform3D(-0.13600957, 0, -0.9907075, 0, 1, 0, 0.9907075, 0, -0.13600957, -0.51315165, 1.0184867, -0.02735059)
+
+[node name="computer_tower2" parent="." instance=ExtResource("6_m73t7")]
+transform = Transform3D(0.0647239, 0, -0.99790335, 0, 1, 0, 0.99790335, 0, 0.0647239, -0.043601513, 0.97746897, 0.751942)

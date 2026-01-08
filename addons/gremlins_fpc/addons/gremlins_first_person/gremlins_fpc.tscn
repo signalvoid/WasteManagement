@@ -1,0 +1,105 @@
+[gd_scene load_steps=14 format=3 uid="uid://dh3kqcfi5h3e4"]
+
+[ext_resource type="Script" uid="uid://dvcdj37x6cjfv" path="res://Scripts/Player.gd" id="1_8u1d8"]
+[ext_resource type="Shader" uid="uid://du4luomcsf4wi" path="res://Shaders/PixelCamera.gdshader" id="1_jpoaf"]
+[ext_resource type="AudioStream" uid="uid://cqktlpqvwojh6" path="res://Sounds/Linoleum_Mono_01.wav" id="2_pq82c"]
+[ext_resource type="AudioStream" uid="uid://fmm43cx6gm0b" path="res://Sounds/Linoleum_Mono_02.wav" id="3_7ro3v"]
+[ext_resource type="Texture2D" uid="uid://bdj2v7hiiai7f" path="res://Textures/mainCursor-sheet.png" id="3_b3kmr"]
+[ext_resource type="Theme" uid="uid://bw51fqc32snxb" path="res://MainTheme.tres" id="4_b3kmr"]
+[ext_resource type="AudioStream" uid="uid://casflc0fp7m2k" path="res://Sounds/Linoleum_Mono_03.wav" id="4_d1gdc"]
+[ext_resource type="AudioStream" uid="uid://ccumvntvxpcjf" path="res://Sounds/Linoleum_Mono_04.wav" id="5_dmk0f"]
+[ext_resource type="AudioStream" uid="uid://r8p5odqbs273" path="res://Sounds/Linoleum_Mono_05.wav" id="6_0g04d"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fx4uy"]
+render_priority = 0
+shader = ExtResource("1_jpoaf")
+shader_parameter/enable_fog = true
+shader_parameter/fog_color = Color(0, 0, 0, 1)
+shader_parameter/noise_color = Color(0, 0, 0, 1)
+shader_parameter/fog_distance = 100.0
+shader_parameter/fog_fade_range = 50.0
+shader_parameter/enable_noise = true
+shader_parameter/noise_time_fac = 4.0
+shader_parameter/enable_color_limitation = true
+shader_parameter/color_levels = 64
+shader_parameter/enable_dithering = true
+shader_parameter/dither_strength = 0.02000000095
+
+[sub_resource type="QuadMesh" id="QuadMesh_xpsox"]
+material = SubResource("ShaderMaterial_fx4uy")
+flip_faces = true
+size = Vector2(2, 2)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5oqox"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fx4uy"]
+atlas = ExtResource("3_b3kmr")
+
+[node name="FirstPersonCharacter" type="CharacterBody3D" node_paths=PackedStringArray("footstep_player") groups=["Player"]]
+process_mode = 1
+script = ExtResource("1_8u1d8")
+anim_speed = 12.0
+anim_frames = 18
+vframes = 4
+footstep_player = NodePath("AudioStreamPlayer3D")
+footstep_sounds = Array[AudioStream]([ExtResource("2_pq82c"), ExtResource("3_7ro3v"), ExtResource("4_d1gdc"), ExtResource("5_dmk0f"), ExtResource("6_0g04d")])
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52610177, 0)
+
+[node name="Camera" type="Camera3D" parent="Head"]
+fov = 60.0
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Head/Camera"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.52610177, -0.21516383)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_xpsox")
+skeleton = NodePath("../../..")
+
+[node name="InteractionRay" type="RayCast3D" parent="Head/Camera"]
+target_position = Vector3(0, 0, -3)
+collision_mask = 2
+
+[node name="Hold" type="Node3D" parent="Head/Camera"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_5oqox")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="CanvasLayer"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Cursor" type="TextureRect" parent="CanvasLayer/HUD"]
+layout_mode = 0
+offset_left = 496.0
+offset_top = 323.0
+offset_right = 528.0
+offset_bottom = 355.0
+scale = Vector2(0.5, 0.5)
+pivot_offset = Vector2(16, 16)
+size_flags_horizontal = 4
+texture = SubResource("AtlasTexture_fx4uy")
+
+[node name="Label" type="Label" parent="CanvasLayer/HUD"]
+texture_filter = 1
+layout_mode = 0
+offset_top = 379.0
+offset_right = 1024.0
+offset_bottom = 394.0
+theme = ExtResource("4_b3kmr")
+text = "Press for something?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+bus = &"SFX"

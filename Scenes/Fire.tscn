@@ -1,0 +1,89 @@
+[gd_scene load_steps=12 format=3 uid="uid://bjp1csagmv2d2"]
+
+[ext_resource type="Texture2D" uid="uid://d26uqej6h6ryg" path="res://Textures/Fire Spritesheet.png" id="1_0w2vf"]
+[ext_resource type="Script" uid="uid://cllfosqtrl6vl" path="res://Scripts/Fire.gd" id="1_u32ff"]
+[ext_resource type="Script" uid="uid://ijfe75lfriuv" path="res://Scripts/FireLight.gd" id="3_u32ff"]
+[ext_resource type="AudioStream" uid="uid://b87rhkeurm5kr" path="res://Sounds/FIRESTUFF.mp3" id="4_uj7up"]
+[ext_resource type="Script" uid="uid://b21xbe44wk3qy" path="res://Scripts/ScreamingScript.gd" id="5_4xcc5"]
+[ext_resource type="AudioStream" uid="uid://d1l7g0ugy87eo" path="res://Sounds/fire-sound-222359.mp3" id="6_3fykk"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0w2vf"]
+emission_shape = 3
+emission_box_extents = Vector3(7, 1, 1)
+gravity = Vector3(0, 0, 0)
+scale_min = 15.0
+scale_max = 15.0
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+anim_offset_max = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u32ff"]
+transparency = 3
+alpha_hash_scale = 1.0
+alpha_antialiasing_mode = 0
+depth_draw_mode = 1
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_0w2vf")
+emission_enabled = true
+emission_texture = ExtResource("1_0w2vf")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 12
+particles_anim_v_frames = 11
+particles_anim_loop = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_8dyyo"]
+material = SubResource("StandardMaterial3D_u32ff")
+size = Vector2(4, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5fx2i"]
+size = Vector3(15.517822, 1, 3.3793945)
+
+[sub_resource type="FogMaterial" id="FogMaterial_4xcc5"]
+albedo = Color(4.1564775, 0, 0, 1)
+emission = Color(1, 0, 0, 1)
+
+[node name="Area3D" type="Area3D"]
+process_mode = 1
+script = ExtResource("1_u32ff")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+amount = 200
+speed_scale = 0.5
+fixed_fps = 24
+process_material = SubResource("ParticleProcessMaterial_0w2vf")
+draw_pass_1 = SubResource("QuadMesh_8dyyo")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.6666667, 0.26666668, 1)
+light_energy = 8.0
+shadow_enabled = true
+shadow_blur = 2.0
+distance_fade_enabled = true
+omni_range = 12.0
+omni_attenuation = 2.0
+script = ExtResource("3_u32ff")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.27416992)
+shape = SubResource("BoxShape3D_5fx2i")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("4_uj7up")
+attenuation_model = 2
+unit_size = 3.0
+autoplay = true
+max_distance = 4.0
+bus = &"SFX"
+parameters/looping = true
+script = ExtResource("5_4xcc5")
+
+[node name="FogVolume" type="FogVolume" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.028015137, -1.9119228, -0.0064697266)
+size = Vector3(15.506226, 2, 3.972412)
+material = SubResource("FogMaterial_4xcc5")
+
+[node name="AudioStreamPlayer3D2" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("6_3fykk")
+autoplay = true
+bus = &"SFX"

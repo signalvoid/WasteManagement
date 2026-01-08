@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://diath5v11l5mr"]
+
+[ext_resource type="Script" uid="uid://chwxrth7rij1r" path="res://Scripts/TrashItem.gd" id="1_yrojd"]
+[ext_resource type="PackedScene" uid="uid://8j13cvekw18q" path="res://Models/PSX Tech v1.2.3/PSX Tech/Models/GLB/fuse_box_etx_1.glb" id="2_f1r0o"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yrojd"]
+size = Vector3(0.5670166, 0.96569824, 0.36083984)
+
+[node name="trashItem" type="RigidBody3D"]
+collision_layer = 3
+script = ExtResource("1_yrojd")
+interact_text = "A Fuse Box"
+metadata/_custom_type_script = "uid://chwxrth7rij1r"
+
+[node name="fuse_box_etx_12" parent="." instance=ExtResource("2_f1r0o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07614133, 0, -0.023209512)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07208252, -0.017150879, 0.15014648)
+shape = SubResource("BoxShape3D_yrojd")

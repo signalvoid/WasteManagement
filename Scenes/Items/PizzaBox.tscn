@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://dyygeqwd14x6u"]
+
+[ext_resource type="Script" uid="uid://chwxrth7rij1r" path="res://Scripts/TrashItem.gd" id="1_820d8"]
+[ext_resource type="PackedScene" uid="uid://lfavyrvtjuqo" path="res://Models/PSX_UrbanTrash/PSX_UrbanTrash/GLB/PizzaBox.glb" id="2_xqqtb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xe6r0"]
+size = Vector3(0.3623047, 0.3809204, 0.38305664)
+
+[node name="trashItem" type="RigidBody3D"]
+collision_layer = 3
+script = ExtResource("1_820d8")
+interact_text = "Empty Pizza Box"
+metadata/_custom_type_script = "uid://chwxrth7rij1r"
+
+[node name="PizzaBox" parent="." instance=ExtResource("2_xqqtb")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.36260843, 0)
+shape = SubResource("BoxShape3D_xe6r0")

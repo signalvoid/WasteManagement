@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://cd55xyjg4rstt"]
+
+[ext_resource type="FontFile" uid="uid://cpijhy1bnbftu" path="res://Textures/Font/dungeon-mode.ttf" id="1_a144k"]
+[ext_resource type="Script" uid="uid://ckcghs07sgpds" path="res://Scripts/RisingText.gd" id="2_7amrb"]
+
+[node name="Label3D" type="Label3D"]
+process_mode = 1
+pixel_size = 0.01
+billboard = 1
+no_depth_test = true
+texture_filter = 0
+render_priority = 1
+text = "asdasd"
+font = ExtResource("1_a144k")
+font_size = 12
+outline_size = 0
+script = ExtResource("2_7amrb")
+float_height = 2.0
+float_time = 2.0

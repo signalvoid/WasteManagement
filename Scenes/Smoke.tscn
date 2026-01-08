@@ -1,0 +1,54 @@
+[gd_scene load_steps=7 format=3 uid="uid://b7ysnvu6bpcik"]
+
+[ext_resource type="Texture2D" uid="uid://hi3yuvcqxmk5" path="res://Textures/Smoke &amp; Fire.png" id="1_xcdbq"]
+
+[sub_resource type="Gradient" id="Gradient_lhpvg"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_0igdl"]
+gradient = SubResource("Gradient_lhpvg")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_in24e"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 1, 0)
+spread = 80.0
+initial_velocity_max = 1.8
+angular_velocity_min = 0.4999839
+angular_velocity_max = 0.4999839
+gravity = Vector3(0, 3, 0)
+color_ramp = SubResource("GradientTexture1D_0igdl")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+anim_offset_max = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ixwg1"]
+transparency = 3
+alpha_hash_scale = 1.0
+alpha_antialiasing_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_xcdbq")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 4
+particles_anim_v_frames = 1
+particles_anim_loop = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_jj3ui"]
+material = SubResource("StandardMaterial3D_ixwg1")
+
+[node name="GPUParticles3D" type="GPUParticles3D"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+emitting = false
+amount = 15
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+randomness = 0.6
+visibility_aabb = AABB(-4, -4, -4, 10, 10, 10)
+process_material = SubResource("ParticleProcessMaterial_in24e")
+draw_pass_1 = SubResource("QuadMesh_jj3ui")

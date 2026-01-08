@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://c4yfqy768eall"]
+
+[ext_resource type="Script" uid="uid://chwxrth7rij1r" path="res://Scripts/TrashItem.gd" id="1_52i2x"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_b17cb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_52i2x"]
+
+[node name="PhysicsItem" type="RigidBody3D"]
+collision_layer = 3
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_52i2x")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_b17cb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_52i2x")

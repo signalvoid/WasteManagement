@@ -1,0 +1,90 @@
+[gd_scene load_steps=19 format=4 uid="uid://bsf6mqfy56p6m"]
+
+[ext_resource type="Texture2D" uid="uid://cmvigx0d6pmi3" path="res://Models/radio/radio_hires.png" id="1_3y61m"]
+[ext_resource type="Script" uid="uid://d14gpwgvfeylv" path="res://Scripts/RadioInteract.gd" id="1_d1yod"]
+[ext_resource type="PackedScene" uid="uid://cd55xyjg4rstt" path="res://Scenes/Label3D.tscn" id="4_vu51h"]
+[ext_resource type="AudioStream" uid="uid://e5clo4cprwoo" path="res://Sounds/Children Of The Corn - The Single (1995)/01. Children Of The Corn - Intro.mp3" id="5_hb84w"]
+[ext_resource type="Script" uid="uid://cqq70gfuie4u5" path="res://Scripts/Radio.gd" id="6_ovwwn"]
+[ext_resource type="AudioStream" uid="uid://be8cb4x471mma" path="res://Sounds/Children Of The Corn - The Single (1995)/02. Children Of The Corn - Deep Into The Woods.mp3" id="7_at1u7"]
+[ext_resource type="AudioStream" uid="uid://dty5j05hb8rwk" path="res://Sounds/Children Of The Corn - The Single (1995)/03. Children Of The Corn - Wicked Ways (remix).mp3" id="8_lx15o"]
+[ext_resource type="AudioStream" uid="uid://fnyiuxhf1lop" path="res://Sounds/Children Of The Corn - The Single (1995)/04. Children Of The Corn - Hockey Mask.mp3" id="9_bkkbc"]
+[ext_resource type="AudioStream" uid="uid://mcnrgo6qs78m" path="res://Sounds/Children Of The Corn - The Single (1995)/05. Children Of The Corn - Interlude.mp3" id="10_vpe4u"]
+[ext_resource type="AudioStream" uid="uid://c3t18e6ut51hg" path="res://Sounds/Children Of The Corn - The Single (1995)/06. Children Of The Corn - Down For Mine.mp3" id="11_icxus"]
+[ext_resource type="AudioStream" uid="uid://bxv8htb0aslwe" path="res://Sounds/Children Of The Corn - The Single (1995)/07. Children Of The Corn - Evil Interlude.mp3" id="12_hgnul"]
+[ext_resource type="AudioStream" uid="uid://eqy0iwysjy1w" path="res://Sounds/Children Of The Corn - The Single (1995)/08. Children Of The Corn - Glock Sounds.mp3" id="13_511nx"]
+[ext_resource type="AudioStream" uid="uid://dm62r4arthmhi" path="res://Sounds/Children Of The Corn - The Single (1995)/09. Children Of The Corn - Shout Outs.mp3" id="14_2bxi8"]
+[ext_resource type="AudioStream" uid="uid://kqb7fyc36bga" path="res://Sounds/Children Of The Corn - The Single (1995)/10. Children Of The Corn - In The Dark.mp3" id="15_w26v6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d1yod"]
+size = Vector3(1.0263672, 0.491333, 0.4560547)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pn1n2"]
+resource_name = "radio"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.8, 0.8, 0.8, 1)
+albedo_texture = ExtResource("1_3y61m")
+metallic = 0.5
+emission_enabled = true
+emission_texture = ExtResource("1_3y61m")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_mco04"]
+_surfaces = [{
+"aabb": AABB(-0.1025, -7e-06, -0.039395, 0.205, 0.552261, 0.074395),
+"format": 34359742465,
+"index_count": 285,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAABAAAAAwACAAUAAgABAAUAAQAEAAYABQABAAYABAAAAAcABwAAAAMABgAEAAcAAwAFAAcABwAFAAYACAAJAAoACQALAAoADAAJAAgADQAMAAgADgALAAkACQAMAA4ACwAPAA0ADwAMAA0ADgAPAAsADgAMAA8AEAARABIAEgATABAAFAARABAAFAAVABEAEAATABYAEAAWABQAFwATABUAFgATABcAFwAVABQAFAAWABcAGAAZABoAGQAbABoAGgAcABgAGwAcABoAHQAZABgAHgAcABsAHwAdABgAGAAcACAAGAAgAB8AIQAdAB8AHwAgACIAIgAgACMAIwAkACEAIQAkAB0AIwAgACQAHAAlACAAIAAlACQAJAAlAB0AHQAlABkAHgAlABwAJQAmABkAJgAbABkAJwAeABsAJgAnABsAKAAeACcAKQAnACYAKAAqAB4AKgAlAB4AKgAmACUAKgApACYAKwAqACgAKwApACoALAAtAC4ALwAtACwAMAAtAC8ALQAwAC4ALgAwADEAMgAuADEAMwAsAC4AMwAuADIANAAsADMANQAzADIANAAzADUANgA3ADgAOQA3ADYAOQA6ADcANgA4ADsANgA7ADkAOwA4ADwAPQA6ADkAOQA7AD0APQA8ADoAOwA8AD0APgA/AEAAQQA/AD4AQQBCAD8AQQA+AEMAQwBCAEEAQwA+AEQARABCAEMAPgBAAEQARQBCAEQARABAAEUA"),
+"name": "radio",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 70,
+"vertex_data": PackedByteArray("hevRPXOB6z0pXA89hevRvXOB6z0pXA+9hevRPXOB6z0pXA+9hevRPYvh6rYpXA89hevRvXOB6z0pXA89hevRPYvh6rYpXA+9hevRvYvh6rYpXA+9hevRvYvh6rYpXA89pnzIvcmw6j0b1Wm87Pa5vcx+/T23mJ88pnzIvcmw6j23mJ88Kqtpvcmw6j23mJ887Pa5vcx+/T0b1Wm8Kqtpvcmw6j0b1Wm8Kqtpvcx+/T23mJ88Kqtpvcx+/T0b1Wm87Pa5Pcx+/T23mJ88pnzIPcmw6j0b1Wm8pnzIPcmw6j23mJ88KqtpPcmw6j23mJ887Pa5Pcx+/T0b1Wm8KqtpPcmw6j0b1Wm8KqtpPcx+/T23mJ88KqtpPcx+/T0b1Wm8bM4BvY80CD5i13Y8AAAAADumDj4OTy+8AAAAADumDj5i13Y8bM4BPY80CD5i13Y8AAAAAMwJCj5i13Y8bM4BvY80CD4OTy+8bM4BPd2XAz5i13Y8rON4vW11+T1i13Y8bM4Bvd2XAz5i13Y8rON4vW11+T0OTy+8rON4vQg88D1i13Y8rON4vQg88D0OTy+8bM4Bvd2XAz4OTy+8AAAAAMwJCj4OTy+8bM4BPY80CD4OTy+8rON4PW11+T1i13Y8rON4PQg88D1i13Y8rON4PW11+T0OTy+8bM4BPd2XAz4OTy+8rON4PQg88D0OTy+8XamnPccqpT3G4Qy97GudPdeG6j2nXCG97GudPccqpT2nXCG9XamnPdeG6j3G4Qy9ey6TPdeG6j3G4Qy9ey6TPccqpT3G4Qy9uLGZPckBmz3G4Qy97GudPckBmz0uVhS9miWhPckBmz3G4Qy97GudPckBmz1pbgW9WoCWPRR3hD7G4Qy97GudPdeG6j1EFf68WoCWPdeG6j3G4Qy97GudPRR3hD5EFf68flekPdeG6j3G4Qy97GudPRR3hD7puBq97GudPdeG6j3puBq9flekPRR3hD7G4Qy97GudPYVgDT/OFhC9hJ+YPRR3hD7G4Qy97GudPRR3hD6Weha9Z9GbPYVgDT/G4Qy97GudPRR3hD4CSgO97GudPYVgDT/JrQm96gWfPYVgDT/G4Qy9zjeiPRR3hD7G4Qy9")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_lslhg"]
+resource_name = "radio"
+_surfaces = [{
+"aabb": AABB(-0.1025, -7e-06, -0.039395, 0.205, 0.552261, 0.074395),
+"attribute_data": PackedByteArray("4gLQO/mfRD/9ny8/+N9+P4YAYDv4334//Z8vPwggRT/O+387+P/BPvzfLT8v+R87/P8sP/j/wT6GAGA7L/kfOwQALz8EAEM/BABrP/j/wT4EAGs/BABDPwQALz/4/8E+zvt/O/z/RD8EAC8/BAB/P877fzsEAH8/BAAvP/z/RD8EAC8/+P/BPgQAaz/O+387BABrP/j/wT4EAC8/zvt/O+IC0DsHYEM//l8tP/8/xj76Xy4/B2BDP0Da/7kHQMQ+BeBHPwKgRj/83zE//N9JP/zfMT8CoEY/BeBHP/zfST/83zE/BCBmPwXgRz8EIGY/BeAzPwKgRj//Hzc/+Z9cPwXgMz/5n1w//x83PwKgRj8F4DM/AqBGP/8fNz/5n1w/BeAzP/mfXD//Hzc/AqBGP/8fNz8CoEY/BeAzP/mfXD8F4DM/AqBGP/8fNz/5n1w//N8xP/zfST8F4Ec/AqBGP/zfMT8CoEY/BeBHP/zfST/83zE/BCBmPwXgRz8EIGY//x83PwKgRj8F4DM/+Z9cPwXgMz8CoEY//x83P/mfXD//Hzc/AqBGPwXgMz/5n1w/BeAzPwKgRj//Hzc/+Z9cP/8fNz/5n1w/BeAzPwKgRj//Hzc/AqBGPwXgMz/5n1w//N9VP/zfYT/9n2c//x9/P/zfVT//H38//Z9nP/zfYT/831U/AqBGP/2fZz8CoEY//x83PwKgRj8F4DM/+Z9cPwXgMz8CoEY//x83P/mfXD//Hzc/AqBGPwXgMz/5n1w/BeAzPwKgRj//Hzc/+Z9cP/2fZz/832E//N9VP/8ffz/831U//N9hP/2fZz//H38//N9VPwKgRj/9n2c/AqBGP/8fNz/5n1w/BeAzPwKgRj//Hzc/AqBGPwXgMz/5n1w//x83P/mfXD8F4DM/AqBGP/8fNz8CoEY/BeAzP/mfXD/9n2c//x9/P/zfVT8HYGM//N9VP/8ffz/9n2c/B2BjP/zfVT8CoEY//Z9nPwKgRj//Hzc/+Z9cPwXgMz8CoEY//x83PwKgRj8F4DM/+Z9cP/8fNz/5n1w/BeAzPwKgRj//Hzc/AqBGPwXgMz/5n1w//Z9nPwdgYz/831U//x9/P/2fZz//H38//N9VPwdgYz/9n2c/AqBGP/zfVT8CoEY/BeAzP/mfXD//Hzc/AqBGP/8fNz/5n1w/BeAzPwKgRj8F4DM/+Z9cP/8fNz8CoEY//x83P/mfXD8F4DM/AqBGPy4AjT0MQPs+LgCtPf2/wj4uAK09DED7Pi4AjT39v8I+4//OPf2/wj7j/849DED7Pvz/uD0GoAE/LgCtPQagAT/a/6A9BqABP/mfOD8DYHA/+Z84PwNgcD/5nzg/A2BwP/mfOD8DYHA/B2AfP/2fEz/+XxE/+N8SPwdgHz/43xI//l8RP/2fEz8HYB8//Z8TP/5fET/43xI/B2AfP/jfEj/+XxE//Z8TPwdgHz/9nxM//l8RP/jfEj8HYB8/+N8SP/5fET/9nxM/B2AfP/2fEz/+XxE/+N8SPwdgHz/43xI//l8RP/2fEz8GoCE/8j/RPvc/uD79v8o+BqAhP/2/yj73P7g+8j/RPgdgHz/9nxM//l8RP/jfEj8HYB8/+N8SP/5fET/9nxM/BqAhP/I/0T73P7g+/b/KPgagIT/9v8o+9z+4PvI/0T73P7g+8j/RPgagIT/9v8o+BqAhP/I/0T73P7g+/b/KPgagIT/yP9E+9z+4Pv2/yj4GoCE//b/KPvc/uD7yP9E+BqAhP/I/0T73P7g+/b/KPgagIT/9v8o+9z+4PvI/0T4="),
+"format": 34359742487,
+"index_count": 285,
+"index_data": PackedByteArray("AAABAAIAAwABAAAABAAFAAYABwAFAAQACAAJAAoACwAJAAgADAANAA4ADwANAAwAEAARABIAEwARABAAFAAVABYAFwAVABQAGAAZABoAGwAZABgAGQAbABwAHAAbAB0AHgAfACAAIQAfAB4AIgAjACQAJQAjACIAJgAnACgAKQAnACYAKgArACwALQArACoAKgAuAC0ALQAuAC8AMAAxADIAMwAxADAANAA1ADYANwA1ADQAOAA5ADoAOwA5ADgAPAA9AD4APwA9ADwAQAA/ADwAQQA/AEAAQgBDAEQARQBDAEIARgBHAEgASQBHAEYASgBLAEwATQBLAEoATgBKAEwATwBKAE4AUABRAFIAUwBRAFAAVABVAFYAVwBVAFQAWABZAFoAWwBZAFgAWwBcAFkAXQBcAFsAXgBfAGAAYQBfAF4AYgBjAGQAZQBjAGIAZgBnAGgAaQBnAGYAagBpAGYAawBpAGoAbABtAG4AbwBtAGwAcABxAHIAcwBxAHAAdAB1AHYAdwB1AHQAeAB1AHcAdQB4AHYAdgB4AHkAegB2AHkAewB2AHoAewB0AHYAfAB0AHsAfQB+AH8AgAB+AH0AgQCCAIMAhACCAIEAhQCGAIcAiACGAIUAiQCKAIsAjACKAIkAjQCOAI8AkACOAI0AkQCSAJMAlACSAJEAlQCWAJcAmACWAJUAmQCaAJsAnACaAJkAnQCeAJ8AoACeAJ0AoQCiAKMApACiAKEApQCmAKcAqACmAKUA"),
+"material": SubResource("StandardMaterial3D_pn1n2"),
+"name": "radio",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 169,
+"vertex_data": PackedByteArray("hevRPXOB6z0pXA89hevRvXOB6z0pXA+9hevRPXOB6z0pXA+9hevRvXOB6z0pXA89hevRvYvh6rYpXA89hevRPXOB6z0pXA89hevRPYvh6rYpXA89hevRvXOB6z0pXA89hevRvYvh6rYpXA+9hevRvXOB6z0pXA89hevRvYvh6rYpXA89hevRvXOB6z0pXA+9hevRvYvh6rYpXA89hevRPYvh6rYpXA+9hevRvYvh6rYpXA+9hevRPYvh6rYpXA89hevRPYvh6rYpXA89hevRPXOB6z0pXA+9hevRPYvh6rYpXA+9hevRPXOB6z0pXA89hevRPYvh6rYpXA+9hevRvXOB6z0pXA+9hevRvYvh6rYpXA+9hevRPXOB6z0pXA+9pnzIvcmw6j0b1Wm87Pa5vcx+/T23mJ88pnzIvcmw6j23mJ887Pa5vcx+/T0b1Wm8Kqtpvcx+/T23mJ88Kqtpvcx+/T0b1Wm8Kqtpvcmw6j0b1Wm87Pa5vcx+/T0b1Wm8pnzIvcmw6j0b1Wm8Kqtpvcx+/T0b1Wm8Kqtpvcmw6j23mJ88Kqtpvcx+/T0b1Wm8Kqtpvcmw6j0b1Wm8Kqtpvcx+/T23mJ887Pa5vcx+/T23mJ88Kqtpvcmw6j23mJ88pnzIvcmw6j23mJ88Kqtpvcx+/T23mJ887Pa5Pcx+/T23mJ88pnzIPcmw6j0b1Wm8pnzIPcmw6j23mJ887Pa5Pcx+/T0b1Wm8KqtpPcx+/T23mJ88KqtpPcx+/T0b1Wm87Pa5Pcx+/T0b1Wm8KqtpPcmw6j0b1Wm8pnzIPcmw6j0b1Wm8KqtpPcx+/T0b1Wm8KqtpPcx+/T0b1Wm8KqtpPcmw6j23mJ88KqtpPcmw6j0b1Wm8KqtpPcx+/T23mJ887Pa5Pcx+/T23mJ88KqtpPcmw6j23mJ88KqtpPcx+/T23mJ88pnzIPcmw6j23mJ88bM4BvY80CD5i13Y8AAAAADumDj4OTy+8AAAAADumDj5i13Y8bM4BvY80CD4OTy+8rON4vW11+T1i13Y8rON4vW11+T0OTy+8bM4BvY80CD5i13Y8AAAAAMwJCj5i13Y8bM4Bvd2XAz5i13Y8AAAAADumDj5i13Y8rON4vW11+T1i13Y8bM4Bvd2XAz5i13Y8rON4vQg88D1i13Y8bM4BvY80CD5i13Y8bM4Bvd2XAz5i13Y8AAAAAMwJCj4OTy+8bM4Bvd2XAz4OTy+8AAAAAMwJCj5i13Y8rON4vQg88D0OTy+8rON4vQg88D1i13Y8bM4BvY80CD4OTy+8AAAAAMwJCj4OTy+8AAAAADumDj4OTy+8bM4Bvd2XAz4OTy+8rON4vW11+T0OTy+8bM4Bvd2XAz4OTy+8bM4BvY80CD4OTy+8rON4vQg88D0OTy+8AAAAADumDj4OTy+8bM4BPY80CD5i13Y8AAAAADumDj5i13Y8bM4BPY80CD4OTy+8rON4PW11+T1i13Y8rON4PW11+T0OTy+8bM4BPY80CD5i13Y8AAAAAMwJCj5i13Y8AAAAADumDj5i13Y8bM4BPd2XAz5i13Y8rON4PW11+T1i13Y8bM4BPd2XAz5i13Y8bM4BPY80CD5i13Y8rON4PQg88D1i13Y8bM4BPd2XAz5i13Y8AAAAAMwJCj4OTy+8AAAAAMwJCj5i13Y8bM4BPd2XAz4OTy+8rON4PQg88D1i13Y8rON4PQg88D0OTy+8AAAAAMwJCj4OTy+8bM4BPY80CD4OTy+8AAAAADumDj4OTy+8bM4BPd2XAz4OTy+8bM4BPd2XAz4OTy+8rON4PW11+T0OTy+8bM4BPY80CD4OTy+8rON4PQg88D0OTy+8XamnPccqpT3G4Qy97GudPdeG6j2nXCG97GudPccqpT2nXCG9XamnPdeG6j3G4Qy9ey6TPdeG6j3G4Qy9ey6TPccqpT3G4Qy9uLGZPckBmz3G4Qy97GudPckBmz0uVhS9miWhPckBmz3G4Qy97GudPckBmz1pbgW97GudPckBmz0uVhS9uLGZPckBmz3G4Qy9miWhPckBmz3G4Qy9WoCWPRR3hD7G4Qy97GudPdeG6j1EFf68WoCWPdeG6j3G4Qy97GudPRR3hD5EFf68flekPRR3hD7G4Qy97GudPdeG6j3puBq9flekPdeG6j3G4Qy97GudPRR3hD7puBq97GudPRR3hD7puBq9WoCWPdeG6j3G4Qy97GudPdeG6j3puBq9WoCWPRR3hD7G4Qy97GudPRR3hD5EFf68flekPdeG6j3G4Qy97GudPdeG6j1EFf68flekPRR3hD7G4Qy97GudPYVgDT/OFhC9hJ+YPRR3hD7G4Qy97GudPRR3hD6Weha9Z9GbPYVgDT/G4Qy97GudPRR3hD5EFf687GudPRR3hD7puBq9flekPRR3hD7G4Qy9WoCWPRR3hD7G4Qy97GudPYVgDT/JrQm97GudPYVgDT/OFhC96gWfPYVgDT/G4Qy9Z9GbPYVgDT/G4Qy96gWfPYVgDT/G4Qy97GudPRR3hD4CSgO97GudPYVgDT/JrQm9zjeiPRR3hD7G4Qy9Z9GbPYVgDT/G4Qy97GudPRR3hD4CSgO9hJ+YPRR3hD7G4Qy97GudPYVgDT/JrQm96gWfPYVgDT/G4Qy97GudPRR3hD6Weha9zjeiPRR3hD7G4Qy97GudPYVgDT/OFhC9/3///xQA/7//f///TAD/v/9///8AAP+//3///2AA/7//f/9/////v/9//3////+//3//f////7//f/9/////vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//38AAP///7//fwAA////v/9/AAD///+//38AAP///7////9//////////3//////////f/////////9///////////9+AD7A/////z0AHcD/////AAD/v/////+7AF3AbifvzPHmN5B8Zfe1Hiwp9fBMbqcNGcbv+DV85eDT1Yqpqqmq/t/+71TVVNUAIP+P////v/mIBff4NXzlnLvK124n78zGtxvkVNVU1f5f/t//v/9//3///1TVVNX+X/7f////v/9///+pqqmq/T/+73xl97Vn0DDi/7//f/ORgvvwTG6nxrcb5Kmqqar9P/7vgpr3teDT1QqQ2O/MDRnHbw6zbqfx5jgQBsp85R4sKXVVVamqACAAEKoqVNX+3/9vBsp85WJEytcAAP+/BXcF95DY78w4SBvkqipU1QCg/t+qKlTVAKD+3/8//3//f///AAD/v/9///9VVamqAcD+74Ka97WXLzDi/z//fwtugvtVVamqAcD+7w6zbqc4SBvktm8yuJ81OvhbvP//o8MAgP9/o8Ojw///Mzi271/KxIfIbUKvyzgN9UMvx+0zx/GKtm8yuPfFD/j/f2BE/38v4oCPe0rIjePe/3+jw6LD///IbUKvoLwo+YCPe0rIjePeXZb7RVOY8Nm2bzK498UP+ICPe0qvbybcX8QAAP9/z516yoEPT5DYo/9/YET/fy/i+sVdFreRBKldlvtFR2761jM4tu/djwPdX8QAAJ67//9bvP///38t3nrKgQ83whr5Qy/H7a2NruF6yoEPN8Ia+TM4tu/djwPd+sVdFh3M1fNbvP//o8P+f0iQMrhfysQH/3+jw6PDAADLx7bvnzU6eDaSQq8zx/EKu9DH7cs4DXVIkDK4BzoP+P9/YET/fy/i/3+jw6LD//9+cHtKNnLj3jaSQq9eQyj5fnB7SjZy495IkDK4BzoP+KFp+0WrZ/DZfnB7Sk+Q2CNfxAAA/38vYv9/YET/f88dhDWBD69vJlyhaftFt5EEKQQ6XRZHbvpWX8QAAJ67///Lx7bvIXAD3Vu8////fy3ehDWBD8c9GvmENYEPxz0a+bvQx+1Rcq7hy8e27yFwA90EOl0W4TPV8z/xoDgAAP/f+cr//wAA/7+M5QAAAAD/v5DettAAAP/fbiG20P8//7+/DqA4/z//vxY+9CD/P/+/krgAAAIAAcDowfQgAwAB4P9/AAD///+/krgAAP///78WPvQg////v+jB9CD///+/BTUEtW8h0Yv/f/9/AAD/vwAA/3///////38EtW8hiNz5ygS1o5dHr/////////+/////f/9//7/5yv//68a30PnK//+P3nWjAAD/f///////////////vwU1BLWP3i30/38EtRM5R6////9//3//v/9//38AAP+/+coEtVtot9DRyv//kN5mo6wArIBS////Uv///1L/qL8tNSy1kN4d9P9/BLXrxkev+cr//+vGt9D5ygS1o5dHrwU1BLWjl7fQ/38stc3GR6/Ryv//zca20NHKLLW+l0qvLTUstcaXudDRyiy1PGi20P9/rICsAKi//38stTE5R69S/6yA/39VwC01LLV0IeOL/3+sgKwAVcCsAKyAUv8AgP9/LLVoIZLc0costb6XSq9S////Uv9VwFL/rID/f6i/0cr//8LGudA=")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_mco04")
+
+[node name="StaticBody3D" type="StaticBody3D"]
+process_mode = 1
+collision_layer = 3
+script = ExtResource("1_d1yod")
+floating_label_scene = ExtResource("4_vu51h")
+interact_frame = 18
+interact_text = "Turn Off"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2543335, 0)
+shape = SubResource("BoxShape3D_d1yod")
+
+[node name="radio2" type="MeshInstance3D" parent="."]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+mesh = SubResource("ArrayMesh_lslhg")
+skeleton = NodePath("")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25552893, 0.15767479, 0.2157389)
+stream = ExtResource("5_hb84w")
+attenuation_model = 2
+volume_db = 24.0
+unit_size = 20.0
+autoplay = true
+max_distance = 30.0
+panning_strength = 0.5
+bus = &"Music"
+script = ExtResource("6_ovwwn")
+playlist = Array[AudioStream]([ExtResource("5_hb84w"), ExtResource("7_at1u7"), ExtResource("8_lx15o"), ExtResource("9_bkkbc"), ExtResource("10_vpe4u"), ExtResource("11_icxus"), ExtResource("12_hgnul"), ExtResource("13_511nx"), ExtResource("14_2bxi8"), ExtResource("15_w26v6")])

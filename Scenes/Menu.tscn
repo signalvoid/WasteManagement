@@ -1,0 +1,461 @@
+[gd_scene load_steps=19 format=3 uid="uid://dnsoc8sjb8foq"]
+
+[ext_resource type="PackedScene" uid="uid://dbymc4wknecwh" path="res://Scenes/MenuWorld.tscn" id="1_3kf3n"]
+[ext_resource type="Script" uid="uid://bus3ev2t37eq2" path="res://Scripts/MainMenu.gd" id="1_syfuq"]
+[ext_resource type="Theme" uid="uid://bw51fqc32snxb" path="res://MainTheme.tres" id="2_6pedr"]
+[ext_resource type="PackedScene" uid="uid://5xuld3ahcs6w" path="res://Scenes/LoadingScreen.tscn" id="2_s2c3o"]
+[ext_resource type="Shader" uid="uid://b8imbqovb32yd" path="res://Shaders/vignette.gdshader" id="5_ma218"]
+[ext_resource type="Shader" uid="uid://4i2eo1tt0mva" path="res://Shaders/Fisheye.gdshader" id="6_idohh"]
+[ext_resource type="PackedScene" uid="uid://du6ytlmn7rggi" path="res://Scenes/Settings.tscn" id="7_wfhf6"]
+[ext_resource type="AudioStream" uid="uid://e5clo4cprwoo" path="res://Sounds/Children Of The Corn - The Single (1995)/01. Children Of The Corn - Intro.mp3" id="8_aobxe"]
+[ext_resource type="AudioStream" uid="uid://dny4mm5mo54e3" path="res://Sounds/basement-75082.mp3" id="9_ab40c"]
+[ext_resource type="AudioStream" uid="uid://d1l7g0ugy87eo" path="res://Sounds/fire-sound-222359.mp3" id="9_sjh0l"]
+[ext_resource type="Texture2D" uid="uid://cabo76glpewbv" path="res://Textures/download (1).png" id="11_sjh0l"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wfhf6"]
+bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1.5257139, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_idohh"]
+shader = ExtResource("5_ma218")
+shader_parameter/alpha = 1.0
+shader_parameter/inner_radius = 0.0
+shader_parameter/outer_radius = 1.3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wfhf6"]
+shader = ExtResource("6_idohh")
+shader_parameter/intensity = 0.16500005533749995
+
+[sub_resource type="Environment" id="Environment_syfuq"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 1.0
+glow_strength = 0.95
+glow_blend_mode = 0
+glow_hdr_threshold = 0.5
+
+[sub_resource type="Animation" id="Animation_qki4b"]
+resource_name = "Popup"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.19999999),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.8, 1.8), Vector2(1.4, 1.4)]
+}
+
+[sub_resource type="Animation" id="Animation_byewe"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.4, 1.4)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a8aa6"]
+_data = {
+&"Popup": SubResource("Animation_qki4b"),
+&"RESET": SubResource("Animation_byewe")
+}
+
+[node name="Control" type="Control" node_paths=PackedStringArray("settings")]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_syfuq")
+loading_scene_packed = ExtResource("2_s2c3o")
+settings = NodePath("Panel")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(1024, 768)
+render_target_update_mode = 4
+
+[node name="Node3D" parent="SubViewportContainer/SubViewport" instance=ExtResource("1_3kf3n")]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 45.0
+offset_top = -293.5
+offset_right = 596.0
+offset_bottom = 293.5
+grow_vertical = 2
+theme_override_constants/separation = 72
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+modulate = Color(1.5649991, 1.5649991, 0, 1)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_6pedr")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.462)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 8
+theme_override_constants/shadow_outline_size = 16
+theme_override_font_sizes/font_size = 62
+text = "WASTE 
+MANAGEMENT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Play" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_6pedr")
+theme_override_font_sizes/font_size = 42
+text = "
+"
+
+[node name="Label" type="Label" parent="VBoxContainer/Play"]
+modulate = Color(1.5257139, 1.5257139, 1.5257139, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_6pedr")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.4627451)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 8
+theme_override_font_sizes/font_size = 48
+text = "PLAY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Endless" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_6pedr")
+theme_override_font_sizes/font_size = 42
+text = "
+"
+
+[node name="Label" type="Label" parent="VBoxContainer/Endless"]
+modulate = Color(1.5257139, 1.5257139, 1.5257139, 1)
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_6pedr")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.4627451)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 8
+theme_override_font_sizes/font_size = 48
+text = "ENDLESS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Settings" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_6pedr")
+theme_override_font_sizes/font_size = 42
+text = "
+"
+
+[node name="Label" type="Label" parent="VBoxContainer/Settings"]
+modulate = Color(1.5257139, 1.5257139, 1.5257139, 1)
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_6pedr")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.4627451)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 8
+theme_override_font_sizes/font_size = 48
+text = "SETTINGS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Quit" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_6pedr")
+theme_override_font_sizes/font_size = 42
+theme_override_styles/hover = SubResource("StyleBoxFlat_wfhf6")
+theme_override_styles/focus = SubResource("StyleBoxFlat_wfhf6")
+text = "
+"
+
+[node name="Label" type="Label" parent="VBoxContainer/Quit"]
+modulate = Color(1.5257139, 0, 0, 1)
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_6pedr")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.4627451)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 8
+theme_override_font_sizes/font_size = 48
+text = "QUIT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="."]
+modulate = Color(1.5649991, 1.5649991, 0, 1)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -508.0
+offset_top = -184.0
+offset_right = -12.0
+offset_bottom = -36.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_6pedr")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.462)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 8
+theme_override_constants/shadow_outline_size = 16
+theme_override_font_sizes/font_size = 52
+text = "CHANGLEOG"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="."]
+modulate = Color(1.5649991, 1.5649991, 1.5649991, 1)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -508.0
+offset_top = -84.0
+offset_right = -12.0
+offset_bottom = -55.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 2
+theme = ExtResource("2_6pedr")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.462)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 8
+theme_override_constants/shadow_outline_size = 16
+theme_override_font_sizes/font_size = 32
+text = "VERSION 0.2.0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -508.0
+offset_top = -50.0
+offset_right = -12.0
+offset_bottom = 175.0
+grow_horizontal = 0
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="Label3" type="Label" parent="ScrollContainer/VBoxContainer2"]
+modulate = Color(1.5649991, 1.5649991, 1.5649991, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 2
+theme = ExtResource("2_6pedr")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.462)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 8
+theme_override_constants/shadow_outline_size = 16
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+autowrap_mode = 1
+
+[node name="Label4" type="Label" parent="."]
+modulate = Color(1.5257139, 1.5257139, 0, 1)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -508.0
+offset_top = -266.0
+offset_right = -12.0
+offset_bottom = -118.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_6pedr")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.462)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 8
+theme_override_constants/shadow_outline_size = 16
+theme_override_font_sizes/font_size = 32
+text = "Special Thanks"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="."]
+modulate = Color(1.5257139, 1.5257139, 1.5257139, 1)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -508.0
+offset_top = -169.09497
+offset_right = -12.0
+offset_bottom = -64.09497
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("2_6pedr")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.4627451)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 8
+theme_override_constants/shadow_outline_size = 16
+text = "- VALSKAMERPLANT
+- PIZZA DOGGY
+- ACCHIHAVEN
+- KKRY
+- GABLE
+- MGW SOUND DESIGN"
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(502.00006, 333)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("11_sjh0l")
+
+[node name="OkButton" type="Button" parent="Sprite2D"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -196.92856
+offset_top = -96.14286
+offset_right = -122.64288
+offset_bottom = -74.00001
+grow_horizontal = 2
+grow_vertical = 0
+flat = true
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_idohh")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_wfhf6")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_syfuq")
+
+[node name="Panel" parent="." instance=ExtResource("7_wfhf6")]
+visible = false
+layout_mode = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_aobxe")
+volume_db = 12.0
+autoplay = true
+bus = &"Music"
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_sjh0l")
+volume_db = -12.0
+autoplay = true
+bus = &"Ambiance"
+
+[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_ab40c")
+volume_db = -24.0
+autoplay = true
+bus = &"Ambiance"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Sprite2D")
+libraries = {
+&"": SubResource("AnimationLibrary_a8aa6")
+}
+
+[connection signal="pressed" from="VBoxContainer/Play" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Endless" to="." method="_on_endless_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Settings" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="Sprite2D/OkButton" to="." method="_on_ok_button_pressed"]
+[connection signal="closed" from="Panel" to="." method="_on_settings_closed"]

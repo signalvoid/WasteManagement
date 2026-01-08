@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://b3u6x22mni5bf"]
+
+[ext_resource type="PackedScene" uid="uid://ng7pmoieejdb" path="res://Models/Rail.tscn" id="1_3cbmy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_272bh"]
+size = Vector3(12.075699, 1.338623, 0.2927246)
+
+[node name="Rail" type="StaticBody3D"]
+
+[node name="sa" parent="." instance=ExtResource("1_3cbmy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="untitled2" parent="." instance=ExtResource("1_3cbmy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -1, 0)
+
+[node name="untitled3" parent="." instance=ExtResource("1_3cbmy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007713318, 0.16931152, -0.0045166016)
+shape = SubResource("BoxShape3D_272bh")
